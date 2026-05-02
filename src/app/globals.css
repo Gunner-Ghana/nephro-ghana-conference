@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand colours */
+  --color-primary: #006838;
+  --color-primary-dark: #004d2a;
+  --color-primary-light: #E8F5E9;
+  --color-accent: #DC2626;
+  --color-accent-dark: #B91C1C;
+  --color-accent-light: #FEE2E2;
+
+  /* Conference dark palette */
+  --color-conf-dark: #0a1f14;
+  --color-conf-mid: #122b1c;
+  --color-conf-card: #1a3626;
+
+  /* Sponsor tiers */
+  --color-gold: #d4a017;
+  --color-silver: #9ca3af;
+  --color-bronze: #b45309;
+
+  /* Neutral */
+  --color-foreground: #1a1a1a;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-background: #ffffff;
+  --color-surface: #f9fafb;
+
+  --font-sans: var(--font-geist-sans);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, Arial, sans-serif;
+  margin: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 0 0 0.5rem 0;
+}
+.skip-link:focus { left: 0; }
+
+/* Focus */
+*:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Countdown */
+.countdown-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  min-width: 80px;
+}
+.countdown-number {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.countdown-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-top: 0.4rem;
+}
+
+/* Sponsor tier badge */
+.tier-gold   { border-top: 3px solid var(--color-gold);   }
+.tier-silver { border-top: 3px solid var(--color-silver); }
+.tier-bronze { border-top: 3px solid var(--color-bronze); }
+
+/* Section divider accent */
+.accent-line {
+  display: block;
+  width: 56px;
+  height: 4px;
+  background: var(--color-accent);
+  border-radius: 99px;
+  margin: 1rem 0;
+}
+
+/* Hero scroll cue */
+@keyframes bounce-y {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(8px); }
+}
+.scroll-cue { animation: bounce-y 2s ease-in-out infinite; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
